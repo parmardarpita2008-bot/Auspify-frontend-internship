@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkyCast - Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- LEFT SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">ϟ</div>
+            <h2>Srawana</h2>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="#dashboard" class="menu-item active">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="#map" class="menu-item">
+                <span>◎</span> Map
+            </a>
+
+            <a href="#saved" class="menu-item">
+                <span>▧</span> Saved Location
+            </a>
+
+            <a href="#calendar" class="menu-item">
+                <span>▦</span> Calendar
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <p class="system-title">System</p>
+
+            <a href="#settings" class="menu-item">
+                <span>⚙</span> Setting
+            </a>
+
+            <a href="#logout" class="menu-item logout">
+                <span>⇥</span> Logout account
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- CENTER MAIN CONTENT -->
+
+    <main class="main-content" id="dashboard">
+
+        <!-- TOP HEADER -->
+
+        <header class="header">
+
+            <div class="date-section">
+                <h2 id="monthYear">Loading Date...</h2>
+                <p id="fullDate">Please wait...</p>
+            </div>
+
+            <div class="search-box">
+                <span>⌕</span>
+
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search location here"
+                >
+
+                <button id="searchBtn">Search</button>
+            </div>
+
+            <div class="header-icons">
+                <button class="icon-btn" title="Notifications">♧</button>
+                <button class="icon-btn" title="Profile">♙</button>
+            </div>
+
+        </header>
+       <p id="statusMessage" style="font-size:11px;color:#347cf1;margin-top:10px;">
+    Loading weather data...
+       </p>
+
+        <!-- TODAY OVERVIEW -->
+
+        <section class="overview-section">
+
+            <div class="section-heading">
+                <h3>Today overview</h3>
+
+                <a href="#details">More detail ↗</a>
+            </div>
+
+
+            <div class="overview-grid">
+
+                <!-- WIND SPEED -->
+
+                <div class="overview-card">
+
+                    <div class="card-icon">≋</div>
+
+                    <div class="card-info">
+                        <p>Wind Speed</p>
+                        <h2 id="wind">-- km/h</h2>
+                    </div>
+
+                    <span class="card-extra">↗ Live</span>
+
+                </div>
+
+
+                <!-- RAIN CHANCE -->
+
+                <div class="overview-card">
+
+                    <div class="card-icon">♧</div>
+
+                    <div class="card-info">
+                        <p>Rain Chance</p>
+                        <h2 id="rainChance">--%</h2>
+                    </div>
+
+                    <span class="card-extra">↗ Live</span>
+
+                </div>
+
+
+                <!-- PRESSURE -->
+
+                <div class="overview-card">
+
+                    <div class="card-icon">≋</div>
+
+                    <div class="card-info">
+                        <p>Pressure</p>
+                        <h2 id="pressure">-- hPa</h2>
+                    </div>
+
+                    <span class="card-extra">Live</span>
+
+                </div>
+
+
+                <!-- UV INDEX -->
+
+                <div class="overview-card">
+
+                    <div class="card-icon">☼</div>
+
+                    <div class="card-info">
+                        <p>UV Index</p>
+                        <h2 id="uv">--</h2>
+                    </div>
+
+                    <span class="card-extra">Live</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WEEKLY TEMPERATURE GRAPH -->
+
+        <section class="weekly-section">
+
+            <div class="section-heading">
+
+                <h3>Average Weekly Temperature</h3>
+
+                <select id="citySelector">
+                    <option value="current">Current City</option>
+                </select>
+
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="temperatureChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXTRA WEATHER DETAILS -->
+
+        <section class="extra-section" id="details">
+
+            <div class="section-heading">
+                <h3>Weather Details</h3>
+            </div>
+
+            <div class="extra-grid">
+
+                <div class="extra-card">
+                    <span>💧</span>
+                    <p>Humidity</p>
+                    <h3 id="humidity">--%</h3>
+                </div>
+
+                <div class="extra-card">
+                    <span>🌡️</span>
+                    <p>Feels Like</p>
+                    <h3 id="feelsLike">--°C</h3>
+                </div>
+
+                <div class="extra-card">
+                    <span>👁️</span>
+                    <p>Visibility</p>
+                    <h3 id="visibility">-- km</h3>
+                </div>
+
+                <div class="extra-card">
+                    <span>🌧️</span>
+                    <p>Precipitation</p>
+                    <h3 id="precipitation">-- mm</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SAVED LOCATIONS -->
+
+        <section class="saved-section" id="saved">
+
+            <div class="section-heading">
+                <h3>Saved Locations</h3>
+
+                <button id="favoriteBtn">♡ Add Favorite</button>
+            </div>
+
+            <div id="favoriteList" class="saved-list">
+                <p>No saved locations yet.</p>
+            </div>
+
+        </section>
+
+
+        <!-- MAP SECTION -->
+
+        <section class="map-section" id="map">
+
+            <div class="section-heading">
+                <h3>Location Information</h3>
+            </div>
+
+            <div class="location-info">
+                <span>📍</span>
+                <div>
+                    <h3 id="locationName">Search a city</h3>
+                    <p id="coordinates">Latitude and Longitude</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- CALENDAR -->
+
+        <section class="calendar-section" id="calendar">
+
+            <div class="section-heading">
+                <h3>Weather Calendar</h3>
+            </div>
+
+            <div class="calendar-info">
+                <span>📅</span>
+                <p id="calendarDate">Current Date</p>
+            </div>
+
+        </section>
+
+
+        <!-- SETTINGS -->
+
+        <section class="settings-section" id="settings">
+
+            <div class="section-heading">
+                <h3>Settings</h3>
+            </div>
+
+            <div class="settings-card">
+                <p>Temperature Unit</p>
+
+                <button id="unitBtn">°C / °F</button>
+            </div>
+
+            <button id="locationBtn" class="location-btn">
+                ◎ Use My Current Location
+            </button>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+            <p>© 2026 Srawana Weather Dashboard</p>
+            <p>Powered by Open-Meteo Weather API</p>
+        </footer>
+
+    </main>
+
+
+    <!-- RIGHT WEATHER PANEL -->
+
+    <aside class="weather-panel">
+
+        <!-- CITY HEADER -->
+
+        <div class="panel-header">
+
+            <div>
+                <h2 id="panelCity">Search City</h2>
+                <p id="panelCountry">Your Location</p>
+            </div>
+
+            <span id="localTime">--:-- AM</span>
+
+        </div>
+
+
+        <!-- CURRENT WEATHER -->
+
+        <div class="current-weather">
+
+            <div class="current-icon" id="weatherIcon">
+                🌤️
+            </div>
+
+            <div class="temperature-info">
+
+                <h1 id="temperature">--° C</h1>
+
+                <div>
+                    <p id="weatherDescription">Loading...</p>
+                    <p id="weatherCondition">Weather Condition</p>
+                </div>
+
+            </div>
+
+            <p class="feels-text" id="panelFeels">
+                Feels like --°C
+            </p>
+
+        </div>
+
+
+        <div class="panel-divider"></div>
+
+
+        <!-- CHANCE OF RAIN -->
+
+        <section class="rain-section">
+
+            <h3>Chance of rain</h3>
+
+            <div id="rainForecast">
+
+                <div class="rain-row">
+                    <span>7 PM</span>
+                    <div class="rain-bar">
+                        <div style="width: 44%"></div>
+                    </div>
+                    <span>44%</span>
+                </div>
+
+                <div class="rain-row">
+                    <span>8 PM</span>
+                    <div class="rain-bar">
+                        <div style="width: 30%"></div>
+                    </div>
+                    <span>30%</span>
+                </div>
+
+                <div class="rain-row">
+                    <span>9 PM</span>
+                    <div class="rain-bar">
+                        <div style="width: 67%"></div>
+                    </div>
+                    <span>67%</span>
+                </div>
+
+                <div class="rain-row">
+                    <span>10 PM</span>
+                    <div class="rain-bar">
+                        <div style="width: 72%"></div>
+                    </div>
+                    <span>72%</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUNRISE AND SUNSET -->
+
+        <section class="sun-section">
+
+            <div class="sun-heading">
+                <h3>Sunrise & Sunset</h3>
+                <span id="sunCity">Today</span>
+            </div>
+
+
+            <div class="sun-card">
+
+                <div class="sun-icon">🌅</div>
+
+                <div class="sun-info">
+                    <p>Sunrise</p>
+                    <h3 id="sunrise">--:-- AM</h3>
+                </div>
+
+                <span>Sunrise</span>
+
+            </div>
+
+
+            <div class="sun-card">
+
+                <div class="sun-icon">🌇</div>
+
+                <div class="sun-info">
+                    <p>Sunset</p>
+                    <h3 id="sunset">--:-- PM</h3>
+                </div>
+
+                <span>Sunset</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- WEEKLY SUMMARY -->
+
+        <section class="panel-bottom">
+
+            <h3>Weather Summary</h3>
+
+            <p id="weatherSummary">
+                Search a city to see the latest weather information.
+            </p>
+
+        </section>
+
+    </aside>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
