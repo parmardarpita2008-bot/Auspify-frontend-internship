@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workspace To-Do Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- 1. Left Blue Icon Rail -->
+        <aside class="icon-rail">
+            <div class="logo-box"><i class="fa-solid fa-layer-group"></i></div>
+            <div class="rail-icons">
+                <i class="fa-solid fa-house active" title="Home"></i>
+                <i class="fa-solid fa-briefcase" title="Work"></i>
+                <i class="fa-solid fa-diagram-project" title="Projects"></i>
+                <i class="fa-regular fa-comment-dots" title="Chat"></i>
+                <i class="fa-solid fa-circle-plus" onclick="focusInput()" title="Add Task"></i>
+            </div>
+            <div class="rail-bottom">
+                <i class="fa-solid fa-magnifying-glass" onclick="triggerSearch()" title="Search"></i>
+                <i class="fa-solid fa-gear" onclick="alert('Settings Panel')" title="Settings"></i>
+                <div class="avatar" title="Darpita Parmar">D</div>
+            </div>
+        </aside>
+
+        <!-- 2. Secondary Menu Sidebar -->
+        <aside class="side-menu">
+            <p class="menu-title">MY WORK</p>
+            <ul>
+                <li id="menu-todo" class="active-menu" onclick="filterView('todo')">
+                    <i class="fa-solid fa-square-check"></i> My to-do <span class="badge" id="totalCount">0</span>
+                </li>
+                <li id="menu-created" onclick="filterView('created')">
+                    <i class="fa-solid fa-user-pen"></i> Created by me
+                </li>
+                <li id="menu-notifications" onclick="filterView('notifications')">
+                    <i class="fa-solid fa-bell"></i> Notifications
+                </li>
+                <li id="menu-shared" onclick="filterView('shared')">
+                    <i class="fa-solid fa-share-nodes"></i> Shared with me
+                </li>
+            </ul>
+
+            <p class="menu-title" style="margin-top: 25px;">PINNED PROJECTS</p>
+            <ul>
+                <li onclick="filterProject('Web Project')"><i class="fa-solid fa-folder" style="color: #8b5cf6;"></i> Web Project</li>
+                <li onclick="filterProject('College Work')"><i class="fa-solid fa-folder" style="color: #3b82f6;"></i> College Work</li>
+                <li onclick="filterProject('Personal')"><i class="fa-solid fa-folder" style="color: #ec4899;"></i> Personal</li>
+                 <li onclick="filterProject('Study')"><i class="fa-solid fa-folder" style="color: #084f0a;"></i> Study</li>
+                  <li onclick="filterProject('Exam')"><i class="fa-solid fa-folder" style="color: #ef4444;"></i> Exam</li>
+            </ul>
+        </aside>
+
+        <!-- 3. Main Workspace -->
+        <main class="workspace">
+            <!-- Add Task Bar -->
+            <div class="add-bar">
+                <input type="text" id="taskInput" placeholder="Write a new task...">
+                <select id="columnSelect">
+                    <option value="inbox">Inbox</option>
+                    <option value="today">Today, Nov 14</option>
+                </select>
+                <select id="projectSelect">
+                    <option value="Web Project">Web Project</option>
+                    <option value="College Work">College Work</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Study">Study</option>
+                    <option value="Personal">Exam</option>
+                </select>
+                <select id="colorSelect">
+                    <option value="#3b82f6">Blue</option>
+                    <option value="#f97316">Orange</option>
+                    <option value="#ef4444">Red</option>
+                    <option value="#10b981">Green</option>
+                </select>
+                <button onclick="addTask()">+ Add Task</button>
+            </div>
+
+            <!-- Search Filter Info Banner (Hidden by default) -->
+            <div id="filterBanner" style="display:none; margin-bottom: 15px; font-size: 14px; color: #4b72e8; font-weight: 600;">
+                Showing results for: <span id="filterName"></span> <button onclick="resetFilter()" style="margin-left: 10px; padding: 2px 6px; font-size: 11px; cursor: pointer;">Show All</button>
+            </div>
+
+            <!-- Board Columns & Calendar -->
+            <div class="board">
+                <!-- Inbox Column -->
+                <div class="column">
+                    <h3>Inbox</h3>
+                    <div id="inboxList" class="task-list"></div>
+                </div>
+
+                <!-- Today Column -->
+                <div class="column">
+                    <h3>Today, Nov 14</h3>
+                    <div id="todayList" class="task-list"></div>
+                </div>
+
+                <!-- Mini Dot Calendar -->
+                <div class="calendar-widget">
+                    <h4>November 2026</h4>
+                    <div class="dots-grid" id="calendarGrid"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
