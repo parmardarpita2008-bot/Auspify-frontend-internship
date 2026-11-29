@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MeeshoStyle - Online Shopping Site</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Meesho Top Header -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand" id="homeLogo">
+        <span class="brand-logo">MeeshoStyle</span>
+      </div>
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Try Saree, Kurti or Search by Product Code"
+          aria-label="Search products"
+        />
+      </div>
+
+      <button id="toggleCartBtn" class="cart-btn" type="button">
+        Cart (<span id="cartCount">0</span>)
+      </button>
+    </div>
+
+    <!-- Category Sub-nav -->
+    <nav class="sub-nav">
+      <div class="container sub-nav-list" id="categoryTabs">
+        <button type="button" class="tab-btn active" data-cat="all">All</button>
+        <button type="button" class="tab-btn" data-cat="Kurtis">Women Ethnic</button>
+        <button type="button" class="tab-btn" data-cat="Shirts">Men</button>
+        <button type="button" class="tab-btn" data-cat="Jeans">Western Wear</button>
+        <button type="button" class="tab-btn" data-cat="Footwear">Footwear</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Home Product Listing (Clean Meesho Cards - No Size/Cart buttons outside) -->
+  <main class="container main-layout">
+    <aside class="filters-panel">
+      <div class="filter-top">
+        <h2>Filters</h2>
+        <button id="resetFiltersBtn" class="clear-link" type="button">Clear All</button>
+      </div>
+
+      <div class="filter-group">
+        <label for="sortFilter">Sort by</label>
+        <select id="sortFilter">
+          <option value="default">Relevance</option>
+          <option value="low-high">Price (Low to High)</option>
+          <option value="high-low">Price (High to Low)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Category</span>
+        <div class="radio-list">
+          <label><input type="radio" name="catRadio" value="all" checked /> All Products</label>
+          <label><input type="radio" name="catRadio" value="Kurtis" /> Kurtis</label>
+          <label><input type="radio" name="catRadio" value="Shirts" /> Shirts</label>
+          <label><input type="radio" name="catRadio" value="Jeans" /> Jeans</label>
+          <label><input type="radio" name="catRadio" value="Footwear" /> Footwear</label>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Price Range</span>
+        <div class="radio-list">
+          <label><input type="radio" name="priceRadio" value="all" checked /> All Prices</label>
+          <label><input type="radio" name="priceRadio" value="under-600" /> Under ₹600</label>
+          <label><input type="radio" name="priceRadio" value="600-800" /> ₹600 - ₹800</label>
+          <label><input type="radio" name="priceRadio" value="above-800" /> Above ₹800</label>
+        </div>
+      </div>
+    </aside>
+
+    <section class="products-section">
+      <div class="section-header">
+        <h1>Products For You</h1>
+        <p id="resultsInfo">Showing 6 products</p>
+      </div>
+
+      <div id="productGrid" class="product-grid">
+        <article class="product-card" data-id="1" data-name="Floral Printed Cotton Kurti" data-category="Kurtis" data-price="499" data-rating="4.3" data-reviews="1,248 Reviews" data-sizes="S,M,L,XL" data-fabric="Pure Cotton">
+          <div class="product-thumb">
+            <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRQz0PhOSbIeWqy3It2_uNC46EcV8nC_9ZxUS0H4BVun9Hr-9sBj-0OTwsP8uMhibgOYKkS0TAf9uqR7EeSpjzjW5Vgvzh2" height="400px" width="280px" />
+          </div>
+        </article>
+
+        <article class="product-card" data-id="2" data-name="Casual Checked Cotton Shirt" data-category="Shirts" data-price="649" data-rating="4.2" data-reviews="892 Reviews" data-sizes="M,L,XL" data-fabric="100% Cotton">
+          <div class="product-thumb">
+            <img src="https://images.pexels.com/photos/297933/pexels-photo-297933.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Casual Checked Cotton Shirt" class="product-img" />
+          </div>
+        </article>
+
+        <article class="product-card" data-id="3" data-name="High-Waist Ankle Length Jeans" data-category="Jeans" data-price="899" data-rating="4.4" data-reviews="2,110 Reviews" data-sizes="S,M,L" data-fabric="Stretch Denim">
+          <div class="product-thumb">
+            <img src="https://images.pexels.com/photos/1598507/pexels-photo-1598507.jpeg?auto=compress&cs=tinysrgb&w=600" alt="High-Waist Ankle Length Jeans" class="product-img" />
+          </div>
+        </article>
+
+        <article class="product-card" data-id="4" data-name="Everyday Comfort Walking Shoes" data-category="Footwear" data-price="749" data-rating="4.1" data-reviews="645 Reviews" data-sizes="7,8,9" data-fabric="Breathable Mesh">
+          <div class="product-thumb">
+            <img src="https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Everyday Comfort Walking Shoes" class="product-img" />
+          </div>
+        </article>
+
+        <article class="product-card" data-id="5" data-name="Festive Embroidered Straight Kurti" data-category="Kurtis" data-price="699" data-rating="4.5" data-reviews="3,020 Reviews" data-sizes="S,M,L,XL" data-fabric="Rayon Blend">
+          <div class="product-thumb">
+            <img src="https://images.pexels.com/photos/6311392/pexels-photo-6311392.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Festive Embroidered Straight Kurti" class="product-img" />
+          </div>
+        </article>
+
+        <article class="product-card" data-id="6" data-name="Classic Slim Fit Denim Jeans" data-category="Jeans" data-price="949" data-rating="4.0" data-reviews="530 Reviews" data-sizes="M,L,XL" data-fabric="Heavy Denim">
+          <div class="product-thumb">
+            <img src="https://images.pexels.com/photos/52518/jeans-pants-blue-shop-52518.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Classic Slim Fit Denim Jeans" class="product-img" />
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  
+  <div id="productModal" class="modal" aria-hidden="true">
+    <div class="modal-dialog">
+      <button id="closeModalBtn" class="modal-close" type="button">&times;</button>
+
+      <div class="modal-grid">
+        <div class="modal-image-box">
+          <img id="modalImg" src="" alt="" />
+        </div>
+
+        <div class="modal-details">
+          <div class="detail-card">
+            <h2 id="modalTitle">Product Title</h2>
+            <div class="modal-price">₹<span id="modalPrice">0</span></div>
+            <div class="modal-badges">
+              <span class="rating-pill"><span id="modalRating">4.3</span> ★</span>
+              <span class="reviews-text" id="modalReviews">1,000 Reviews</span>
+              <span class="free-del-pill">Free Delivery</span>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <div class="size-head">
+              <h3>Select Size</h3>
+              <button type="button" id="toggleFinderBtn" class="guide-link">
+                📏 Find Size by Height &amp; Weight
+              </button>
+            </div>
+
+            <div id="modalSizeButtons" class="modal-sizes"></div>
+            <p id="modalSizeError" class="size-error"></p>
+
+            <!-- Height & Weight Size Calculator -->
+            <div id="sizeFinderPanel" class="finder-panel">
+              <p class="finder-title">Enter your Height &amp; Weight to auto-select your size:</p>
+              <div class="finder-row">
+                <div>
+                  <label for="heightInput">Height (cm)</label>
+                  <input type="number" id="heightInput" placeholder="e.g. 165" min="100" max="230" />
+                </div>
+                <div>
+                  <label for="weightInput">Weight (kg)</label>
+                  <input type="number" id="weightInput" placeholder="e.g. 58" min="25" max="160" />
+                </div>
+                <button type="button" id="calcSizeBtn" class="calc-btn">Find Size</button>
+              </div>
+              <div id="finderFeedback" class="finder-feedback"></div>
+            </div>
+          </div>
+
+          <!-- Product Details -->
+          <div class="detail-card">
+            <h3>Product Details</h3>
+            <p class="detail-line"><strong>Category:</strong> <span id="modalCategory"></span></p>
+            <p class="detail-line"><strong>Material / Fabric:</strong> <span id="modalFabric"></span></p>
+            <p class="detail-line"><strong>Country of Origin:</strong> India</p>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" id="modalAddToCartBtn" class="add-cart-main">
+              🛒 Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping Cart">
+    <div class="cart-header">
+      <h2>Cart</h2>
+      <button id="closeCartBtn" class="close-btn" type="button">&times;</button>
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total Product Price</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <p id="cartMessage" class="cart-message"></p>
+      <button id="checkoutBtn" class="checkout-btn" type="button">
+        Continue
+      </button>
+    </div>
+  </aside>
+
+  <div id="overlay" class="overlay"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
